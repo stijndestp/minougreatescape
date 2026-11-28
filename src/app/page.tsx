@@ -1,5 +1,10 @@
-﻿import StartMenu from "@/components/StartMenu";
+﻿import PasswordGate from "@/components/PasswordGate";
+import StartMenu from "@/components/StartMenu";
 
 export default function Home() {
-  return <StartMenu />;
+  return (
+    <PasswordGate>
+      <StartMenu />
+    </PasswordGate>
+  );
 }

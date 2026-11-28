@@ -17,7 +17,7 @@ Bron van waarheid voor het spelontwerp: `GAME_BRIEF.md`. Lees ook `AGENTS.md` (N
 
 ## Minou: één personage, overal gelijk
 - Het referentieontwerp is `src/components/MinouHero.tsx` (vastgesteld in Rotterdam, goedgekeurd). Gebruik dit in élke scène; teken Minou nooit opnieuw.
-- Varieer alleen via props: `mood`, `arms`, `seated`, `line` (lijndikte bij grote schaal: ≈ 1.3 / schaal). Dialoogportret: `MinouPortrait`; wolkje: `MinouEmote`.
+- Varieer alleen via props: `mood`, `arms`, `seated`. Zet `line` niet per scène: de standaard `MINOU_LINE` (0.55) geldt overal, zodat Minou in elke scène dezelfde lijnverhouding heeft.
 - `MinouSprite` (kaart, Moerdijk, Dordrecht; met optionele kaart-pin) en `MinouPlaceholder` (startmenu, standaard dialoogportret) zijn dunne wrappers rond MinouHero. Zo is Minou in de hele game één ontwerp.
 - Pas het ontwerp niet aan om een scène passend te maken; scènes sluiten aan op Minou. Rood haar en grote gouden ringoorbellen altijd zichtbaar.
 - Kwaliteitsstandaard voor illustraties en animatie: de Rotterdam-scène.

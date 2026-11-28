@@ -10,12 +10,12 @@ import MinouHero, { type HeroArms, type HeroMood } from "./MinouHero";
 export default function MinouSprite({
   mood = "neutral",
   arms = "down",
-  line = 1,
+  line,
   pin = false,
 }: {
   mood?: HeroMood;
   arms?: HeroArms;
-  /** Lijndikte-factor (≈ 1.3 / schaal) zodat het lijnwerk overal gelijk oogt. */
+  /** Lijndikte-factor; standaard MINOU_LINE, net als in alle andere scènes. */
   line?: number;
   /** Markeringspin boven het hoofd (alleen op de kaart). */
   pin?: boolean;

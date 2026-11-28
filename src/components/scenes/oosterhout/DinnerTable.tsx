@@ -13,10 +13,8 @@ const O = { stroke: INK, strokeWidth: 3, strokeLinejoin: "round" as const };
 /**
  * Minou is overal hetzelfde personage (MinouHero, het Rotterdam-ontwerp). Aan tafel zit ze
  * op dezelfde hoofdhoogte als de familie: hoofd (r 22) × 2.35 ≈ het hoofd van een familielid.
- * `MINOU_LINE` houdt het lijnwerk even dik als in Rotterdam (2 × 0.55 × 2.35 ≈ 2.6).
  */
 const MINOU_SCALE = 2.35;
-const MINOU_LINE = 0.55;
 /** Voetpunt zo gekozen dat Minou's hoofd op dezelfde hoogte zit als de familie. */
 const minouFoot = { x: minouSeat.seat.x, y: minouSeat.seat.y + 56 };
 
@@ -153,7 +151,7 @@ export default function DinnerTable({ served, activeId, activeMood, minouMood, b
       </g>
       <g transform={`translate(${minouFoot.x} ${minouFoot.y}) scale(${MINOU_SCALE})`}>
         <g className={minouMood === "happy" ? "fam-minou hero-nod" : "fam-minou"}>
-          <MinouHero mood={heroMood} arms={arms} seated line={MINOU_LINE} />
+          <MinouHero mood={heroMood} arms={arms} seated />
         </g>
         {emote && (
           <g transform="translate(-34 -150)">

@@ -38,8 +38,6 @@ interface Props {
 }
 
 const SPARKS = [0, 1, 2, 3, 4, 5, 6, 7];
-/** Lijndikte zodat Minou hier even dik getekend is als in Rotterdam (1.3 / schaal). */
-const MINOU_LINE = 1.3 / crossing.scale;
 
 /**
  * De hele brugscène in één vaste SVG (viewBox 1600 × 900). Onderdelen en
@@ -197,7 +195,7 @@ export default function BridgeScene({ state, selectedId, shakeId, interactive, c
             if (e.target === e.currentTarget && minou === "crossing") onCrossEnd();
           }}
         >
-          <MinouSprite mood={minouMood} arms={complete && minou !== "crossing" ? "cheer" : "down"} line={MINOU_LINE} />
+          <MinouSprite mood={minouMood} arms={complete && minou !== "crossing" ? "cheer" : "down"} />
         </g>
       </g>
 

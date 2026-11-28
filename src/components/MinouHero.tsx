@@ -5,9 +5,9 @@
  *  - `mood`   gezichtsuitdrukking
  *  - `arms`   pose van de armen (standaard: langs het lichaam)
  *  - `seated` zittend aan tafel: benen en schaduw weg (onderlijf achter de tafel)
- *  - `line`   lijndikte-factor; bij grote schaal (bijv. 2.3×) ongeveer 1/schaal × 1.3
- *             zodat het lijnwerk even dik oogt als in Rotterdam
- * Zonder props tekent hij exact de goedgekeurde Rotterdam-versie.
+ *  - `line`   lijndikte-factor; laat deze op de standaard (MINOU_LINE), zodat Minou in
+ *             elke scène dezelfde lijnverhouding heeft (vastgesteld aan de familietafel)
+ * Zonder props tekent hij exact de goedgekeurde versie.
  * De klassen `.minou-sprite`, `.minou-leg-a/-b` en `.minou-body` blijven gelijk,
  * zodat de bestaande loop- en knuffelanimaties werken.
  */
@@ -23,6 +23,9 @@ const HAIR_DARK = "#a52f15";
 const HAIR_LIGHT = "#ff7a3d";
 const DRESS = "#7b2cbf";
 const DRESS_LIGHT = "#9d4edd";
+
+/** Vaste lijnverhouding van Minou in alle scènes (zoals aan de familietafel in Oosterhout). */
+export const MINOU_LINE = 0.55;
 
 const HEART = "M0 3 C-5 -1 -4 -5 -1.5 -5 C-.5 -5 0 -4 0 -3.4 C0 -4 .5 -5 1.5 -5 C4 -5 5 -1 0 3Z";
 
@@ -104,7 +107,7 @@ interface HeroProps {
   line?: number;
 }
 
-export default function MinouHero({ mood = "neutral", arms = "down", seated = false, line = 1 }: HeroProps) {
+export default function MinouHero({ mood = "neutral", arms = "down", seated = false, line = MINOU_LINE }: HeroProps) {
   const l = line;
   const [la, ra] = ARM_ANGLES[arms];
   return (
@@ -203,7 +206,7 @@ export function MinouPortrait({ mood = "neutral", size = 110 }: { mood?: HeroMoo
   return (
     <svg width={size} height={size} viewBox="-46 -138 92 92" role="img" aria-label="Minou">
       <circle cx={0} cy={-92} r={44} fill="#ffe3ee" stroke={INK} strokeWidth={2} />
-      <MinouHero mood={mood} seated line={0.8} />
+      <MinouHero mood={mood} seated />
     </svg>
   );
 }

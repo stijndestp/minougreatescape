@@ -300,7 +300,7 @@ export default function WorldMap({ ref, statuses, numbers, effects, minouAt, bus
         transform={`translate(${minouAt.x} ${minouAt.y})`}
         style={{ pointerEvents: "none" }}
       >
-        <MinouSprite line={1.3} pin />
+        <MinouSprite pin />
       </g>
     </svg>
   );

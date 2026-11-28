@@ -124,6 +124,8 @@ export const texts = {
 
   choiceTitle: "Waar ligt je hart?",
   choiceHint: "Kies je bestemming.",
+  /** Na twee keer wisselen van de knoppen (Delft ontsnapt aan de muis). */
+  choiceTease: sint("Wat is er toch mis met een gezellig bezoekje aan je eigen familie, Minou?"),
 
   adviceButton: "Accepteer het relatieadvies",
   adviceSlip: "Recept: één enkeltje Delft",
@@ -192,6 +194,10 @@ export const sounds = {
   announcementDelayMs: 400,
   wrongTrain: "wrong" as Sound,
   rightTrain: "correct" as Sound,
+  /** Delft en Leiden wisselen van plek (max. twee keer). */
+  destinationSwap: "swap" as Sound,
+  /** Aantal keer dat Delft wegspringt voordat de knoppen blijven staan. */
+  destinationSwaps: 2,
   /** Leiden gekozen: op naar de relatiepsycholoog. */
   wrongDestination: "drama" as Sound,
   /** Conducteursfluitje bij het instappen, daarna trekt de trein op. */

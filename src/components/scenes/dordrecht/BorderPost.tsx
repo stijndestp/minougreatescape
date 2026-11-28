@@ -27,9 +27,8 @@ interface Props {
   minouMood?: HeroMood;
 }
 
-/** Minou staat op 1.45× schaal; zo is haar lijnwerk even dik als in Rotterdam (1.3 / 1.45). */
+/** Minou staat op 1.45× schaal. */
 const MINOU_SCALE = 1.45;
-const MINOU_LINE = 1.3 / MINOU_SCALE;
 
 type Gable = "step" | "bell" | "point";
 const HOUSES: [number, number, number, string, Gable][] = [
@@ -297,7 +296,7 @@ export default function BorderPost({ pietMood, shakeKey, checking, stamped, barr
           data-facing="right"
           style={{ "--walk": "1000px" } as CSSProperties}
         >
-          <MinouSprite mood={minouMood} line={MINOU_LINE} />
+          <MinouSprite mood={minouMood} />
         </g>
       </g>
       </g>

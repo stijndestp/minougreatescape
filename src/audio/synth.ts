@@ -15,7 +15,7 @@ export const SFX_NAMES = [
   "magic", "kiss", "sparkle", "fanfare", "wrong", "stamp",
   "click", "blip", "correct", "lock", "whoosh", "step", "arrive",
   "plop", "zip", "clink", "plate", "drama", "pick", "metal",
-  "buzzer", "lift", "chime", "whistle", "choo", "key",
+  "buzzer", "lift", "chime", "whistle", "choo", "key", "swap",
 ] as const;
 export type SfxName = (typeof SFX_NAMES)[number];
 /** Naam van een geluid, of null om het op die plek uit te zetten. */
@@ -176,6 +176,12 @@ const SFX: Record<SfxName, (c: AudioContext, d: AudioNode, t: number) => void> =
   arrive: (c, d, t) => { [1047, 1319, 1568].forEach((f, i) => tone(c, d, f, t + i * 0.08, 0.4, "sine", 0.18)); tone(c, d, 2637, t + 0.26, 0.25, "triangle", 0.06); },
   // voorwerp ploft in de tas, met een klein pling
   plop: (c, d, t) => { tone(c, d, 280, t, 0.12, "sine", 0.32, 900); tone(c, d, 1568, t + 0.12, 0.3, "triangle", 0.12); tone(c, d, 2093, t + 0.2, 0.3, "triangle", 0.1); },
+  // twee knoppen die razendsnel van plek wisselen: zoef omhoog, pling terug
+  swap: (c, d, t) => {
+    noise(c, d, t, 0.2, 0.06, "bandpass", 700, 3200, 1.5);
+    tone(c, d, 420, t, 0.14, "triangle", 0.18, 1500);
+    tone(c, d, 1500, t + 0.12, 0.16, "sine", 0.12, 820);
+  },
   // rits van de koffer, en een klikje van het slot
   zip: (c, d, t) => {
     for (let i = 0; i < 16; i++) noise(c, d, t + i * 0.028, 0.03, 0.09, "bandpass", 2500 + i * 120, undefined, 4);

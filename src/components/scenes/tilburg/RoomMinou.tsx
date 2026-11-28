@@ -3,8 +3,6 @@ import MinouHero, { MinouEmote, type HeroArms, type HeroMood } from "@/component
 
 /** Plek van Minou in de kamer: op het vloerkleed, tussen bed en kaptafel, zonder voorwerpen te bedekken. */
 const SPOT = { x: 560, y: 792, scale: 2 };
-/** Lijndikte zodat Minou hier precies zo oogt als in Rotterdam (2 × 0.65 ≈ 1.3, de Rotterdam-schaal). */
-const LINE = 0.65;
 
 interface Props {
   mood: HeroMood;
@@ -18,7 +16,7 @@ export default function RoomMinou({ mood, arms, emote }: Props) {
     <svg className="room-minou" viewBox="0 0 1600 900" preserveAspectRatio="none" aria-hidden>
       <g transform={`translate(${SPOT.x} ${SPOT.y}) scale(${SPOT.scale})`}>
         <g className={arms === "cheer" ? "hero-hop" : "hero-sway"}>
-          <MinouHero mood={mood} arms={arms} line={LINE} />
+          <MinouHero mood={mood} arms={arms} />
         </g>
         {emote && (
           <g transform="translate(30 -150)">

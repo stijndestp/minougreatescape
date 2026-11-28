@@ -30,7 +30,7 @@ export default function OosterhoutScene({ onComplete }: SceneProps) {
   const qi = answered ? dinner.current - 1 : dinner.current;
   const question = quiz[qi];
   const member = question ? familyMembers.find((m) => m.id === question.askedBy) : undefined;
-  const memberLabel = member ? `${member.name} · ${member.role}` : "";
+  const memberLabel = member ? member.name : "";
   // De gang verschijnt pas ná de reactie op het goede antwoord.
   const served = phase === "right" ? dinner.current - 1 : dinner.current;
 

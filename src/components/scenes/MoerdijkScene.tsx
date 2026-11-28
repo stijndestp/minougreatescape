@@ -82,7 +82,7 @@ export default function MoerdijkScene({ onComplete }: SceneProps) {
         shakeId={shakeId}
         interactive={phase === "play"}
         complete={complete}
-        minou={phase === "cross" ? "crossing" : "idle"}
+        minou={phase === "cross" ? "crossing" : phase === "outro" ? "arrived" : "idle"}
         minouMood={phase === "wrong" ? "worried" : complete || phase === "outro" ? "happy" : selected ? "surprised" : "neutral"}
         onPart={onPart}
         onSlot={onSlot}

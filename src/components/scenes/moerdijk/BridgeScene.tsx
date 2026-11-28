@@ -19,7 +19,7 @@ const O = { stroke: INK, strokeWidth: 3, strokeLinejoin: "round" as const, vecto
 
 const shapeD = (id: string) => bridgeShapes.find((s) => s.id === id)!.d;
 
-export type MinouPose = "idle" | "crossing";
+export type MinouPose = "idle" | "crossing" | "arrived";
 
 interface Props {
   state: BridgeState;
@@ -187,7 +187,9 @@ export default function BridgeScene({ state, selectedId, shakeId, interactive, c
       {/* Minou: staat links op de oever en steekt na de reparatie over */}
       <g transform={`translate(${crossing.startX} ${crossing.y}) scale(${crossing.scale})`}>
         <g
-          className={minou === "crossing" ? "minou-marker minou-cross" : "minou-marker"}
+          className={
+            minou === "crossing" ? "minou-marker minou-cross" : minou === "arrived" ? "minou-marker minou-arrived" : "minou-marker"
+          }
           data-walking={minou === "crossing" ? "true" : "false"}
           data-facing="right"
           style={{ "--cross": `${(crossing.endX - crossing.startX) / crossing.scale}px` } as CSSProperties}

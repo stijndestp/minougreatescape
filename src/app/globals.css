@@ -520,6 +520,8 @@ html, body {
 /* Minou steekt de brug over */
 .minou-cross { animation: minou-cross 6.5s linear forwards; }
 @keyframes minou-cross { from { transform: translateX(0); } to { transform: translateX(var(--cross)); } }
+/* Na de oversteek blijft Minou aan de overkant staan. */
+.minou-arrived { transform: translateX(var(--cross)); }
 
 @media (prefers-reduced-motion: reduce) {
   .cloud, .waves-a, .waves-b, .sparkle, .slot-armed path { animation: none; }

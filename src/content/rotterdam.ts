@@ -194,10 +194,10 @@ export const sounds = {
   announcementDelayMs: 400,
   wrongTrain: "wrong" as Sound,
   rightTrain: "correct" as Sound,
-  /** Delft en Leiden wisselen van plek (max. twee keer). */
+  /** Delft en Leiden wisselen van plek (elke keer dat Minou Delft probeert te kiezen). */
   destinationSwap: "swap" as Sound,
-  /** Aantal keer dat Delft wegspringt voordat de knoppen blijven staan. */
-  destinationSwaps: 2,
+  /** Na zoveel wissels maakt Sinterklaas (één keer) zijn opmerking; het wisselen gaat door. */
+  teaseAfterSwaps: 2,
   /** Leiden gekozen: op naar de relatiepsycholoog. */
   wrongDestination: "drama" as Sound,
   /** Conducteursfluitje bij het instappen, daarna trekt de trein op. */

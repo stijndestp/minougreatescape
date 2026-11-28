@@ -113,8 +113,9 @@ const SWAP_MS = 420;
 /**
  * Tweede bord: Leiden of Delft? Sinterklaas zit Minou dwars: wie Delft probeert te
  * kiezen (muis erop, of Enter/spatie/klik), ziet Delft en Leiden razendsnel van plek
- * wisselen. Dat gebeurt hooguit `sounds.destinationSwaps` keer; daarna maakt
- * Sinterklaas een opmerking en blijven de knoppen staan. Elke knop draagt zijn eigen
+ * wisselen, elke keer opnieuw: Delft is nooit te kiezen, Leiden altijd. Na
+ * `sounds.teaseAfterSwaps` wissels maakt Sinterklaas één keer een opmerking; het
+ * wisselen gaat daarna gewoon door. Elke knop draagt zijn eigen
  * label (letter, naam, ondertitel) én actie mee, dus positie, tekst en klik lopen
  * nooit uit elkaar.
  */
@@ -126,10 +127,11 @@ export function DestinationBoard({ onPick }: { onPick: (id: DestinationId) => vo
   const before = useRef<{ tops: Map<DestinationId, number>; refocus: boolean } | null>(null);
   const busy = useRef(false);
   const picked = useRef(false);
-  const maxSwaps = sounds.destinationSwaps;
+  const teaseAt = sounds.teaseAfterSwaps;
 
+  /** Eén wissel per poging; tijdens een wissel telt niets (geen dubbele klik, geen hoverlus). */
   function swap() {
-    if (swaps >= maxSwaps || busy.current) return;
+    if (busy.current) return;
     const delft = rows.current.get("delft");
     before.current = {
       tops: new Map([...rows.current].map(([id, el]) => [id, el.getBoundingClientRect().top])),
@@ -166,16 +168,19 @@ export function DestinationBoard({ onPick }: { onPick: (id: DestinationId) => vo
     if (prev.refocus) rows.current.get("delft")?.focus({ preventScroll: true });
   }, [order]);
 
-  // Na de laatste wissel (en zodra die animatie klaar is) neemt Sinterklaas het woord.
+  // Na de tweede wissel (zodra die animatie klaar is) neemt Sinterklaas één keer het woord.
   useEffect(() => {
-    if (swaps < maxSwaps) return;
+    if (swaps < teaseAt) return;
     const id = setTimeout(() => setRemark((r) => (r === "none" ? "open" : r)), SWAP_MS);
     return () => clearTimeout(id);
-  }, [swaps, maxSwaps]);
+  }, [swaps, teaseAt]);
 
   function choose(id: DestinationId) {
+    // Delft kiezen kan nooit: elke poging (klik, Enter, spatie) laat de knoppen weer wisselen.
+    if (id === "delft") return swap();
+    // Leiden: niet tijdens een wissel (dan schoof hij net onder de muis) en niet zolang
+    // Sinterklaas praat (dialogen zijn niet over te slaan).
     if (picked.current || remark === "open" || busy.current) return;
-    if (id === "delft" && swaps < maxSwaps) return swap();
     picked.current = true;
     onPick(id);
   }
@@ -197,7 +202,6 @@ export function DestinationBoard({ onPick }: { onPick: (id: DestinationId) => vo
                 else rows.current.delete(d.id);
               }}
               className="board-row board-dest-row"
-              disabled={remark === "open"}
               onPointerEnter={(e) => {
                 if (d.id === "delft" && e.pointerType === "mouse") swap();
               }}

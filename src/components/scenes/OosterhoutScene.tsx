@@ -2,7 +2,8 @@
 
 import { useEffect, useState } from "react";
 import type { DialogueLine } from "@/content/dialogue";
-import { familyMembers, oosterhoutTexts as t, quiz, type Mood } from "@/content/oosterhout";
+import { playSfx, playSfxLater } from "@/audio/synth";
+import { familyMembers, oosterhoutTexts as t, quiz, sounds, type Mood } from "@/content/oosterhout";
 import { answerQuestion, createDinnerState, isDinnerComplete, type DinnerQuestion } from "@/game/dinner";
 import DialogueBox from "../DialogueBox";
 import type { SceneProps } from "../SceneHost";
@@ -41,12 +42,14 @@ export default function OosterhoutScene({ onComplete }: SceneProps) {
   useEffect(() => {
     if (phase !== "serving") return;
     const done = isDinnerComplete(questions, dinner);
+    if (!done) playSfx(sounds.serve);
     const id = setTimeout(() => setPhase(done ? "outro" : "ask"), done ? SERVE_LAST_MS : SERVE_MS);
     return () => clearTimeout(id);
   }, [phase, dinner]);
 
   useEffect(() => {
     if (phase !== "finale") return;
+    playSfx(sounds.done);
     const id = setTimeout(onComplete, FINALE_MS);
     return () => clearTimeout(id);
   }, [phase, onComplete]);
@@ -59,8 +62,11 @@ export default function OosterhoutScene({ onComplete }: SceneProps) {
     if (result.outcome === "correct") {
       setBurstKey((k) => k + 1);
       setPhase("right");
+      playSfx(sounds.correct);
+      playSfxLater(sounds.cheers, sounds.cheersDelayMs);
     } else {
       setPhase("wrong");
+      playSfx(sounds.wrong);
     }
   }
 

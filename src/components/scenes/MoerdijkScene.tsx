@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { bridgeParts, bridgeSlots, moerdijkTexts as t } from "@/content/moerdijk";
+import { playSfx, startSfxLoop } from "@/audio/synth";
+import { bridgeParts, bridgeSlots, moerdijkTexts as t, sounds } from "@/content/moerdijk";
 import { createBridgeState, isBridgeComplete, placePart } from "@/game/bridge";
 import DialogueBox from "../DialogueBox";
 import type { SceneProps } from "../SceneHost";
@@ -36,12 +37,20 @@ export default function MoerdijkScene({ onComplete }: SceneProps) {
   // Succesanimatie van de brug, daarna steekt Minou over.
   useEffect(() => {
     if (phase !== "done") return;
+    playSfx(sounds.done);
     const id = setTimeout(() => setPhase("cross"), DONE_MS);
     return () => clearTimeout(id);
   }, [phase]);
 
+  // Voetstapjes terwijl Minou oversteekt.
+  useEffect(() => {
+    if (phase !== "cross") return;
+    return startSfxLoop(sounds.step, sounds.stepMs);
+  }, [phase]);
+
   function onPart(partId: string) {
     if (phase !== "play") return;
+    if (selected !== partId) playSfx(sounds.pick);
     setSelected((cur) => (cur === partId ? null : partId));
   }
 
@@ -52,11 +61,13 @@ export default function MoerdijkScene({ onComplete }: SceneProps) {
     if (result.outcome === "placed") {
       setPuzzle(result.state);
       setSelected(null);
+      playSfx(sounds.placed);
       if (isBridgeComplete(rules, result.state)) setPhase("done");
     } else {
       // Fout: onderdeel schudt, Sinterklaas reageert, voortgang blijft gelijk.
       setShakeId(selected);
       setSelected(null);
+      playSfx(sounds.wrong);
       remarkCount.current += 1;
       setRemark({ text: t.wrong[(remarkCount.current - 1) % t.wrong.length], key: remarkCount.current });
       setPhase("wrong");

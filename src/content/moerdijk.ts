@@ -8,11 +8,13 @@
  *  - `bridgeSlots`    de vijf openingen in de brug
  *  - `trayOrder`      volgorde van de delen op de oever
  *  - `moerdijkTexts`  dialogen en teksten
+ *  - `sounds`         geluidseffecten per moment
  *
  * Alle vormen liggen in een eigen vak rond (0, 0) in eenheden van de vaste
  * scène-viewBox (1600 × 900) en worden alleen uniform geschaald.
  * Gebruik ALLEEN absolute padcommando's M L H V Q Z (de test leest ze uit).
  */
+import type { Sound } from "@/audio/synth";
 import type { DialogueLine } from "./dialogue";
 
 export interface BridgeShape {
@@ -122,4 +124,19 @@ export const moerdijkTexts = {
       text: "Dankjewel, Sint. Nu snel verder, Job wacht op me!",
     },
   ] satisfies DialogueLine[],
+};
+
+/** Geluiden per moment (namen uit src/audio/synth.ts, of null voor stilte). */
+export const sounds = {
+  /** Brugdeel oppakken. */
+  pick: "pick" as Sound,
+  /** Brugdeel goed geplaatst. */
+  placed: "metal" as Sound,
+  /** Brugdeel past niet. */
+  wrong: "wrong" as Sound,
+  /** Brug af. */
+  done: "fanfare" as Sound,
+  /** Voetstapjes terwijl Minou oversteekt. */
+  step: "step" as Sound,
+  stepMs: 300,
 };

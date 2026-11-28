@@ -2,7 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import type { DialogueLine, LineMood } from "@/content/dialogue";
-import { borderRules, dordrechtTexts as t } from "@/content/dordrecht";
+import { playSfx, startSfxLoop } from "@/audio/synth";
+import { borderRules, dordrechtTexts as t, sounds } from "@/content/dordrecht";
 import { checkItem, offeredItems } from "@/game/border";
 import { collectedItemIds } from "@/game/inventory";
 import { useSave } from "@/game/save";
@@ -57,6 +58,13 @@ export default function DordrechtScene({ onComplete }: SceneProps) {
     return () => clearTimeout(id);
   }, [phase, onComplete]);
 
+  // Geluid per fase: stempel, slagboom en voetstapjes.
+  useEffect(() => {
+    if (phase === "approved") playSfx(sounds.approved);
+    if (phase === "opening") playSfx(sounds.barrier);
+    if (phase === "walking") return startSfxLoop(sounds.step, sounds.stepMs);
+  }, [phase]);
+
   function onPick(itemId: string) {
     if (phase !== "choose") return;
     const outcome = checkItem(borderRules, inventory, itemId);
@@ -71,6 +79,7 @@ export default function DordrechtScene({ onComplete }: SceneProps) {
     wrongCount.current += 1;
     setReaction({ text, key: wrongCount.current });
     setShakeKey((k) => k + 1);
+    playSfx(sounds.wrong);
     setPhase("wrong");
   }
 

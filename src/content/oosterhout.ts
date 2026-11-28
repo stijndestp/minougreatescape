@@ -10,6 +10,7 @@
  * De spellogica (src/game/dinner.ts) verandert daarbij niet.
  * Er zijn zes vragen, één per persoon aan tafel. Er zijn altijd drie antwoorden per vraag; `correctIndex` is 0, 1 of 2.
  */
+import type { Sound } from "@/audio/synth";
 import type { DialogueLine } from "./dialogue";
 
 export type Mood = "neutral" | "talking" | "happy" | "shocked" | "disapproving";
@@ -307,3 +308,17 @@ export const tableItems: readonly TableItem[] = [
   { id: "bread2", art: "bread", course: 6, x: 1050, y: 560 },
   { id: "jug2", art: "jug", course: 6, x: 470, y: 566 },
   { id: "salad2", art: "salad", course: 6, x: 620, y: 566 },];
+
+/** Geluiden per moment (namen uit src/audio/synth.ts, of null voor stilte). */
+export const sounds = {
+  /** Goed antwoord, met kort daarna klinkende glazen. */
+  correct: "correct" as Sound,
+  cheers: "clink" as Sound,
+  cheersDelayMs: 250,
+  /** Fout antwoord. */
+  wrong: "drama" as Sound,
+  /** De volgende gang wordt opgediend. */
+  serve: "plate" as Sound,
+  /** Alle vragen goed. */
+  done: "fanfare" as Sound,
+};

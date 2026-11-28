@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState, type CSSProperties } from "react";
-import { packingItems, tilburgTexts as t } from "@/content/tilburg";
+import { playSfx, playSfxLater } from "@/audio/synth";
+import { packingItems, sounds, tilburgTexts as t } from "@/content/tilburg";
 import { createPackingState, isPackingComplete, pickItem } from "@/game/packing";
 import DialogueBox from "../DialogueBox";
 import type { SceneProps } from "../SceneHost";
@@ -38,8 +39,13 @@ export default function TilburgScene({ onComplete }: SceneProps) {
 
   useEffect(() => {
     if (phase !== "closing") return;
+    playSfx(sounds.bagClose);
+    const cancelDone = playSfxLater(sounds.done, sounds.doneDelayMs);
     const id = setTimeout(() => setPhase("outro"), 2200);
-    return () => clearTimeout(id);
+    return () => {
+      clearTimeout(id);
+      cancelDone();
+    };
   }, [phase]);
 
   // Kort juichmoment van Minou na een goed voorwerp (alleen weergave).
@@ -75,7 +81,11 @@ export default function TilburgScene({ onComplete }: SceneProps) {
       }
       setPacking(result.state);
       setCheerKey((k) => k + 1);
+      playSfx(sounds.correct);
+    } else if (result.outcome === "duplicate") {
+      playSfx(sounds.duplicate);
     } else if (result.outcome === "wrong") {
+      playSfx(sounds.wrong);
       const item = packingItems.find((i) => i.id === id);
       const pool = item?.reactions?.length ? item.reactions : t.genericWrong;
       const n = (attempts.current[id] = (attempts.current[id] ?? 0) + 1);

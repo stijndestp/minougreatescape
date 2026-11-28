@@ -2,7 +2,7 @@
 
 import { useSyncExternalStore } from "react";
 import { isMuted, setMuted, subscribeMuted } from "@/audio/synth";
-import { delftTexts } from "@/content/delft";
+import { audioTexts } from "@/content/audio";
 
 /** Knop om het geluid te dempen (de instelling wordt bewaard). */
 export default function MuteButton() {
@@ -10,10 +10,11 @@ export default function MuteButton() {
   return (
     <button
       className="mute-btn"
+      data-nosfx
       onClick={() => setMuted(!muted)}
       aria-pressed={muted}
-      aria-label={muted ? delftTexts.muteOff : delftTexts.muteOn}
-      title={muted ? delftTexts.muteOff : delftTexts.muteOn}
+      aria-label={muted ? audioTexts.muteOff : audioTexts.muteOn}
+      title={muted ? audioTexts.muteOff : audioTexts.muteOn}
     >
       {muted ? "🔇" : "🔊"}
     </button>

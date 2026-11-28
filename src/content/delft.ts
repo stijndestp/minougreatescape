@@ -12,6 +12,7 @@
  *   node -e "let s='1234',h=0x811c9dc5;for(const c of s){h^=c.charCodeAt(0);h=Math.imul(h,0x01000193)>>>0}console.log(h>>>0)"
  * en het getal hieronder vervangen (de test in src/game/finale.test.ts noemt de verwachte code).
  */
+import type { Sound } from "@/audio/synth";
 import type { DialogueLine } from "./dialogue";
 
 export const codeHash = 3480073191;
@@ -42,12 +43,14 @@ export const effects = { gateHearts: 18, hugHearts: 14, escalateHearts: 46, spar
 
 /** Geluiden per moment: naam van het geluid, of null om het uit te zetten. */
 export const sounds = {
-  unlock: "magic" as string | null,
-  wrong: "wrong" as string | null,
-  kiss: "kiss" as string | null,
-  sparkle: "sparkle" as string | null,
-  finale: "fanfare" as string | null,
-  /** Romantische achtergrondmuziek tijdens de hereniging. */
+  unlock: "magic" as Sound,
+  wrong: "wrong" as Sound,
+  kiss: "kiss" as Sound,
+  sparkle: "sparkle" as Sound,
+  finale: "fanfare" as Sound,
+  /** Toets van het codeslot (cijfer of wissen). */
+  key: "key" as Sound,
+  /** Romantische wals tijdens de hereniging en het eindscherm (in plaats van het gewone deuntje). */
   music: true,
 };
 
@@ -62,8 +65,6 @@ export const delftTexts = {
   lockButton: "Ontgrendel de poort",
   lockFieldLabel: (n: number) => `Cijfer ${n}`,
   keypadDelete: "Wis het laatste cijfer",
-  muteOn: "Geluid aan",
-  muteOff: "Geluid uit",
   gateLabel: "De gesloten poort in Delft",
   /** Initialen op het hartmedaillon boven de poort (alleen decoratie). */
   gateInitials: "M ♥ J",

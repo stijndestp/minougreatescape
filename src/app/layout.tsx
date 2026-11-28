@@ -1,6 +1,7 @@
 ﻿import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { Baloo_2 } from "next/font/google";
+import GameAudio from "@/components/GameAudio";
 import { texts } from "@/content/texts";
 import "./globals.css";
 
@@ -18,7 +19,10 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="nl" className={display.variable}>
-      <body>{children}</body>
+      <body>
+        <GameAudio />
+        {children}
+      </body>
     </html>
   );
 }

@@ -7,9 +7,10 @@
  *                      precies één trein aan alle aanwijzingen voldoet
  *  - `correctTrainId`  het juiste perron (de test controleert dat dit klopt met de aanwijzingen)
  *  - `texts`           omroep (Eline-grap), Sinterklaas, Relatiepsycholoog-Piet, bordteksten
- *  - `sounds`          geluidseffecten per moment (nog niet gekoppeld: er is nog geen audiosysteem)
+ *  - `sounds`          geluidseffecten per moment
  * Regels: src/game/rotterdam.ts. Tekeningen: src/components/scenes/rotterdam/.
  */
+import type { Sound } from "@/audio/synth";
 import type { DialogueLine } from "./dialogue";
 import type { ClueDef, DestinationId, TrainDef } from "@/game/rotterdam";
 
@@ -184,13 +185,16 @@ export const texts = {
   signs: { exit: "Uitgang", platforms: "Perron 1 – 12", pepernoten: "Pepernoten & speculaas", welcome: "Gezellige Sinterklaasavond" },
 };
 
-/**
- * Geluidseffecten per moment (id's). Er is nog geen audiosysteem; deze lijst
- * is de plek waar de koppeling later komt. Het spel werkt volledig zonder geluid.
- */
+/** Geluiden per moment (namen uit src/audio/synth.ts, of null voor stilte). Het spel werkt ook zonder geluid. */
 export const sounds = {
-  announcementChime: null as string | null,
-  wrongTrain: null as string | null,
-  rightTrain: null as string | null,
-  trainDeparts: null as string | null,
+  /** "Ding-dong-ding" vlak voor de omroep. */
+  announcementChime: "chime" as Sound,
+  announcementDelayMs: 400,
+  wrongTrain: "wrong" as Sound,
+  rightTrain: "correct" as Sound,
+  /** Leiden gekozen: op naar de relatiepsycholoog. */
+  wrongDestination: "drama" as Sound,
+  /** Conducteursfluitje bij het instappen, daarna trekt de trein op. */
+  boardWhistle: "whistle" as Sound,
+  trainDeparts: "choo" as Sound,
 };

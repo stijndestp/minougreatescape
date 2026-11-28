@@ -41,11 +41,11 @@ export default function CodeLock({ code, disabled, shakeKey, onDigit, onBackspac
         </div>
         <div className="lock-keys">
           {KEYS.map((k) => (
-            <button key={k} className="lock-key" disabled={disabled || code.length >= CODE_LENGTH} onClick={() => onDigit(k)}>
+            <button key={k} className="lock-key" data-nosfx disabled={disabled || code.length >= CODE_LENGTH} onClick={() => onDigit(k)}>
               {k}
             </button>
           ))}
-          <button className="lock-key lock-key-del" disabled={disabled || code.length === 0} onClick={onBackspace} aria-label={t.keypadDelete}>
+          <button className="lock-key lock-key-del" data-nosfx disabled={disabled || code.length === 0} onClick={onBackspace} aria-label={t.keypadDelete}>
             ⌫
           </button>
         </div>

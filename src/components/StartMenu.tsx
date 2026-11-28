@@ -2,6 +2,8 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { playSfx } from "@/audio/synth";
+import { menuSounds } from "@/content/audio";
 import { texts } from "@/content/texts";
 import { startNewGame, useSave } from "@/game/save";
 import GameStage from "./GameStage";
@@ -14,6 +16,7 @@ export default function StartMenu() {
   const hasSave = !!save;
 
   function newGame() {
+    playSfx(menuSounds.startGame);
     startNewGame();
     router.push("/kaart");
   }
@@ -40,7 +43,11 @@ export default function StartMenu() {
           <button
             className="btn btn-secondary"
             disabled={!hasSave}
-            onClick={() => router.push("/kaart")}
+            data-nosfx
+            onClick={() => {
+              playSfx(menuSounds.startGame);
+              router.push("/kaart");
+            }}
           >
             {texts.menu.continueGame}
           </button>
@@ -55,7 +62,7 @@ export default function StartMenu() {
               <h2>{texts.menu.confirmNewTitle}</h2>
               <p>{texts.menu.confirmNewText}</p>
               <div className="dialog-actions">
-                <button className="btn btn-primary" onClick={newGame}>
+                <button className="btn btn-primary" data-nosfx onClick={newGame}>
                   {texts.menu.confirmNewYes}
                 </button>
                 <button

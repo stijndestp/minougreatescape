@@ -4,6 +4,8 @@ import { useRef, useState, useSyncExternalStore, type FormEvent, type ReactNode 
 import { MinouPortrait } from "./MinouHero";
 import GameStage from "./GameStage";
 import SinterklaasNight from "./gate/SinterklaasNight";
+import { playSfx } from "@/audio/synth";
+import { menuSounds } from "@/content/audio";
 import { gateTexts, PASSWORD_HASH } from "@/content/gate";
 import { checkPassword } from "@/game/gate";
 
@@ -52,6 +54,7 @@ export default function PasswordGate({ children }: { children: ReactNode }) {
     if (status === "open") return;
     if (checkPassword(value, PASSWORD_HASH)) {
       setStatus("open");
+      playSfx(menuSounds.rightPassword);
       const reduce = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
       window.setTimeout(() => {
         setForceOpen(true);
@@ -60,6 +63,7 @@ export default function PasswordGate({ children }: { children: ReactNode }) {
     } else {
       setTries((t) => t + 1);
       setStatus("wrong");
+      playSfx(menuSounds.wrongPassword);
       setValue("");
       inputRef.current?.focus();
     }
@@ -109,7 +113,7 @@ export default function PasswordGate({ children }: { children: ReactNode }) {
                 if (status === "wrong") setStatus("idle");
               }}
             />
-            <button className="btn btn-primary gate-btn" type="submit" disabled={status === "open" || !value.trim()}>
+            <button className="btn btn-primary gate-btn" type="submit" data-nosfx disabled={status === "open" || !value.trim()}>
               {gateTexts.submit}
             </button>
           </div>

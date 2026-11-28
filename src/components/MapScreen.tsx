@@ -13,7 +13,8 @@ import {
   getStatus,
   type LocationStatus,
 } from "@/game/progress";
-import { playSfx } from "@/audio/synth";
+import { playSfx, playSfxLater, startSfxLoop } from "@/audio/synth";
+import { mapSounds, uiSounds } from "@/content/audio";
 import { saveArriveAt, saveCelebrated, useSave } from "@/game/save";
 import { cityPoint, routeBetween } from "@/map/mapData";
 import { DEFAULT_CAMERA } from "@/map/projection";
@@ -54,7 +55,11 @@ export default function MapScreen() {
       ...(pending.unlockId ? [`unlock:${pending.unlockId}`] : []),
     ];
     const t = setTimeout(() => saveCelebrated(...keys), 2600);
-    return () => clearTimeout(t);
+    const cancelSound = pending.unlockId ? playSfxLater(mapSounds.unlock, 500) : () => {};
+    return () => {
+      clearTimeout(t);
+      cancelSound();
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [celebrationKey]);
 
@@ -64,7 +69,7 @@ export default function MapScreen() {
   const animateCross = cross === "animate";
   useEffect(() => {
     if (!animateCross) return;
-    const sound = setTimeout(() => playSfx("stamp"), 450);
+    const sound = setTimeout(() => playSfx(mapSounds.leidenCross), 450);
     const done = setTimeout(() => saveCelebrated("cross:leiden"), 2600);
     return () => {
       clearTimeout(sound);
@@ -84,8 +89,24 @@ export default function MapScreen() {
     return () => clearTimeout(t);
   }, [message]);
 
-  // Lopende animatie netjes stoppen bij verlaten van de pagina.
-  useEffect(() => () => abortRef.current?.abort(), []);
+  // Voetstapjes zolang Minou op de kaart loopt.
+  const stepsRef = useRef<(() => void) | null>(null);
+  const setWalkingSound = useCallback((walking: boolean) => {
+    if (walking && !stepsRef.current) stepsRef.current = startSfxLoop(mapSounds.step, mapSounds.stepMs);
+    if (!walking && stepsRef.current) {
+      stepsRef.current();
+      stepsRef.current = null;
+    }
+  }, []);
+
+  // Lopende animatie (en voetstapjes) netjes stoppen bij verlaten van de pagina.
+  useEffect(
+    () => () => {
+      abortRef.current?.abort();
+      setWalkingSound(false);
+    },
+    [setWalkingSound],
+  );
 
   const onSelectCity = useCallback(
     async (id: string) => {
@@ -93,10 +114,12 @@ export default function MapScreen() {
       const status = getStatus(save, id);
       if (status === "locked") {
         setShakeId(id);
+        playSfx(mapSounds.locked);
         setMessage(texts.map.lockedMessage);
         return;
       }
       if (status === "completed") {
+        playSfx(uiSounds.click);
         setMessage(texts.map.alreadyDoneMessage);
         return;
       }
@@ -114,6 +137,11 @@ export default function MapScreen() {
         },
         setMinou: (p, pose) => {
           worldRef.current?.setMinou(p, pose);
+          if (pose) {
+            const wasWalking = !!stepsRef.current;
+            setWalkingSound(!!pose.walking);
+            if (wasWalking && !pose.walking) playSfx(mapSounds.arrive); // aangekomen
+          }
           overviewRef.current?.setMinou(p);
         },
       };
@@ -121,10 +149,13 @@ export default function MapScreen() {
       try {
         let ok: boolean;
         if (canTravelTo(save, id)) {
+          playSfx(mapSounds.zoom);
           ok = await runTravel(rig, routeBetween(save.minouAt, id), DEFAULT_CAMERA, ac.signal);
+          setWalkingSound(false);
           if (ok) saveArriveAt(id); // pas bij aankomst verplaatst de opgeslagen positie
         } else {
           // Minou staat er al (bijv. Tilburg bij een nieuw spel): inzoomen op de stad.
+          playSfx(mapSounds.zoom);
           ok = await runZoom(rig, DEFAULT_CAMERA, cityPoint(id), TRAVEL.zoomWidth * 0.8, 900, ac.signal);
           if (ok) ok = await wait(250, ac.signal);
         }
@@ -139,7 +170,7 @@ export default function MapScreen() {
         }
       }
     },
-    [save, router],
+    [save, router, setWalkingSound],
   );
 
   if (!save) return <GameStage>{null}</GameStage>;

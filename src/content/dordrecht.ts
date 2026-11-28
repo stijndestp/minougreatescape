@@ -3,6 +3,7 @@
  * Teksten, welke voorwerpen op de balie liggen en wat Piet bij elk voorwerp zegt.
  * Regels staan in src/game/border.ts, de tekening in src/components/scenes/dordrecht/.
  */
+import type { Sound } from "@/audio/synth";
 import type { DialogueLine } from "./dialogue";
 import type { BorderRules } from "@/game/border";
 
@@ -72,4 +73,17 @@ export const dordrechtTexts = {
   } as Record<string, string[]>,
 
   genericWrong: ["Dat is geen toegangsbewijs. Probeer het nog eens."],
+};
+
+/** Geluiden per moment (namen uit src/audio/synth.ts, of null voor stilte). */
+export const sounds = {
+  /** Verkeerd voorwerp: zoemer. */
+  wrong: "buzzer" as Sound,
+  /** Studentenpas goedgekeurd: stempel. */
+  approved: "stamp" as Sound,
+  /** Slagboom gaat omhoog. */
+  barrier: "lift" as Sound,
+  /** Voetstapjes terwijl Minou doorloopt. */
+  step: "step" as Sound,
+  stepMs: 300,
 };

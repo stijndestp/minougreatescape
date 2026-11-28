@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useReducer, useRef } from "react";
-import { playSfx, startMusic, stopMusic } from "@/audio/synth";
+import { playSfx, setMusic } from "@/audio/synth";
 import { codeHash, delftTexts as t, effects, kissTimes, sounds, sparkleTimes, timeline } from "@/content/delft";
 import {
   createFinaleState,
@@ -12,7 +12,6 @@ import {
   type FinaleState,
 } from "@/game/finale";
 import DialogueBox from "../DialogueBox";
-import MuteButton from "../MuteButton";
 import type { SceneProps } from "../SceneHost";
 import CodeLock from "./delft/CodeLock";
 import DelftStage from "./delft/DelftStage";
@@ -22,7 +21,7 @@ import { CupidArrows, EscalateOverlay, Fireworks, Hearts, Sparkles } from "./del
 const rules = { codeHash };
 const reduce = (s: FinaleState, a: FinaleAction) => finaleReducer(rules, s, a);
 
-const MUSIC_PHASES: FinalePhase[] = ["gate", "run", "hug", "escalate", "outro"];
+const MUSIC_PHASES: FinalePhase[] = ["gate", "run", "hug", "escalate", "outro", "end"];
 
 /**
  * De finale in Delft. Spelregels: game/finale.ts. Inhoud: content/delft.ts.
@@ -54,12 +53,12 @@ export default function DelftScene({ onComplete, onHome }: SceneProps) {
     if (phase === "end") playSfx(sounds.finale);
   }, [phase]);
 
-  // Romantische muziek tijdens de hereniging.
+  // Romantische wals tijdens de hereniging (in plaats van het gewone deuntje).
   const musicOn = sounds.music && MUSIC_PHASES.includes(phase);
   useEffect(() => {
     if (!musicOn) return;
-    startMusic();
-    return () => stopMusic();
+    setMusic("waltz");
+    return () => setMusic("theme");
   }, [musicOn]);
 
   // De finale is pas voltooid (en opgeslagen) als het eindscherm bereikt is.
@@ -76,9 +75,11 @@ export default function DelftScene({ onComplete, onHome }: SceneProps) {
       if (e.ctrlKey || e.metaKey || e.altKey) return;
       if (/^\d$/.test(e.key)) {
         e.preventDefault();
+        playSfx(sounds.key);
         dispatch({ type: "digit", digit: e.key });
       } else if (e.key === "Backspace") {
         e.preventDefault();
+        playSfx(sounds.key);
         dispatch({ type: "backspace" });
       } else if (e.key === "Enter") {
         e.preventDefault();
@@ -122,8 +123,14 @@ export default function DelftScene({ onComplete, onHome }: SceneProps) {
           code={state.code}
           disabled={phase === "wrong"}
           shakeKey={state.wrongAttempts}
-          onDigit={(digit) => dispatch({ type: "digit", digit })}
-          onBackspace={() => dispatch({ type: "backspace" })}
+          onDigit={(digit) => {
+            playSfx(sounds.key);
+            dispatch({ type: "digit", digit });
+          }}
+          onBackspace={() => {
+            playSfx(sounds.key);
+            dispatch({ type: "backspace" });
+          }}
           onSubmit={() => dispatch({ type: "submit" })}
         />
       )}
@@ -141,7 +148,6 @@ export default function DelftScene({ onComplete, onHome }: SceneProps) {
 
       {phase === "end" && <EndScreen onHome={() => onHome?.()} />}
 
-      <MuteButton />
     </div>
   );
 }

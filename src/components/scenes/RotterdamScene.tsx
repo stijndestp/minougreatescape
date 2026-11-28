@@ -2,7 +2,8 @@
 
 import { useEffect, useReducer, useState } from "react";
 import type { DialogueLine, LineMood } from "@/content/dialogue";
-import { clues, correctTrainId, texts as t, trains } from "@/content/rotterdam";
+import { playSfx, playSfxLater } from "@/audio/synth";
+import { clues, correctTrainId, sounds, texts as t, trains } from "@/content/rotterdam";
 import {
   createRotterdamState,
   isRotterdamFinished,
@@ -67,6 +68,16 @@ export default function RotterdamScene({ onComplete }: SceneProps) {
     const id = setTimeout(s[0], s[1]);
     return () => clearTimeout(id);
   }, [phase]);
+
+  // Geluid per fase: omroepgong, goed/fout, en de vertrekkende trein.
+  useEffect(() => {
+    if (phase === "announcement") return playSfxLater(sounds.announcementChime, sounds.announcementDelayMs);
+    if (phase === "wrong") playSfx(sounds.wrongTrain);
+    if (phase === "found") playSfx(sounds.rightTrain);
+    if (phase === "therapy") playSfx(sounds.wrongDestination);
+    if (phase === "boarding") playSfx(sounds.boardWhistle);
+    if (phase === "departing") playSfx(sounds.trainDeparts);
+  }, [phase, state.wrongAttempts]);
 
   // Pas als alle verplichte stappen zijn doorlopen, wordt Rotterdam voltooid.
   useEffect(() => {

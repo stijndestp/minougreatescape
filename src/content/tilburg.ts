@@ -9,6 +9,7 @@
  *
  * Er moeten precies 7 voorwerpen met `correct: true` zijn (de test controleert dit).
  */
+import type { Sound } from "@/audio/synth";
 import type { DialogueLine } from "./dialogue";
 
 export type ArtId =
@@ -141,4 +142,19 @@ export const tilburgTexts = {
       text: "Je tas is dicht en de eerste deur staat open. Op naar Oosterhout, daar wachten wat, eh, bekenden op je. Ho ho ho!",
     },
   ] satisfies DialogueLine[],
+};
+
+/** Geluiden per moment (namen uit src/audio/synth.ts, of null voor stilte). */
+export const sounds = {
+  /** Goed voorwerp ploft in de tas. */
+  correct: "plop" as Sound,
+  /** Fout voorwerp. */
+  wrong: "wrong" as Sound,
+  /** Voorwerp zit al in de tas. */
+  duplicate: "click" as Sound,
+  /** De koffer gaat dicht (rits). */
+  bagClose: "zip" as Sound,
+  /** Koffer ingepakt: fanfare, kort na de rits. */
+  done: "fanfare" as Sound,
+  doneDelayMs: 750,
 };

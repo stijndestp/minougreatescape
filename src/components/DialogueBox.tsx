@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { duckMusic, playSfx } from "@/audio/synth";
+import { uiSounds } from "@/content/audio";
 import { dialogueTexts, speakerNames, type DialogueLine } from "@/content/dialogue";
 import MinouPlaceholder from "./MinouPlaceholder";
 import SinterklaasSprite from "./SinterklaasSprite";
@@ -36,6 +38,12 @@ export default function DialogueBox({ lines, onComplete, compact = false, portra
   const line = lines[index];
   const full = shown >= line.text.length;
 
+  // Muziek even zachter zolang er een dialoog openstaat.
+  useEffect(() => {
+    duckMusic(true);
+    return () => duckMusic(false);
+  }, []);
+
   // Subtiele typeanimatie.
   useEffect(() => {
     if (full) return;
@@ -50,6 +58,7 @@ export default function DialogueBox({ lines, onComplete, compact = false, portra
   }, [index, lines]);
 
   function advance() {
+    playSfx(uiSounds.dialogueNext);
     if (!full) {
       setShown(line.text.length);
       return;
@@ -88,7 +97,7 @@ export default function DialogueBox({ lines, onComplete, compact = false, portra
             {line.text.slice(0, shown)}
             <span className="dialogue-ghost">{line.text.slice(shown)}</span>
           </p>
-          <button ref={buttonRef} className="btn btn-primary dialogue-next" onClick={advance}>
+          <button ref={buttonRef} className="btn btn-primary dialogue-next" data-nosfx onClick={advance}>
             {dialogueTexts.next} ▶
           </button>
         </div>

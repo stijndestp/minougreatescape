@@ -69,12 +69,6 @@ export function TrainBoard({ trains, selectedId, active, wrongId = null, onSelec
             <p className="board-detail-title">
               {`${t.kindLabel[sel.kind]} · ${t.boardColumns.platform} ${sel.platform} → ${sel.destination}`}
             </p>
-            <p>
-              <b>{t.detailStops}</b> {sel.stops.join(" · ")}
-            </p>
-            <p>
-              <b>{t.detailEnd}</b> {sel.terminus}
-            </p>
             <button className="btn btn-primary board-go" disabled={!active} onClick={() => onBoard(sel.id)}>
               {t.boardAction(sel.platform)}
             </button>

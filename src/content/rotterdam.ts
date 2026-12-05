@@ -117,8 +117,6 @@ export const texts = {
   boardColumns: { time: "Tijd", platform: "Perron", kind: "Type", to: "Richting" },
   kindLabel: { intercity: "Intercity", sprinter: "Sprinter" } as Record<string, string>,
   boardHint: "Klik op een trein voor meer informatie.",
-  detailStops: "Stopt in:",
-  detailEnd: "Eindstation:",
   boardAction: (platform: number) => `Instappen op perron ${platform}`,
   notesTitle: "Aanwijzingen van Sinterklaas",
 
